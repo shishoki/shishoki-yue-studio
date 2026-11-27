@@ -80,6 +80,17 @@
       transition: transform 0.2s, opacity 0.2s;
     }
     .nav-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .nav-social {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .nav-social:hover {
+      border-color: #1877f2; color: #60a5fa;
+      background: rgba(24, 119, 242, 0.14); transform: translateY(-1px);
+    }
+    .nav-social svg { width: 17px; height: 17px; fill: currentColor; }
 
     /* Hero */
     .hero { padding: 88px 24px 72px; text-align: center; }
@@ -608,11 +619,25 @@
     .donate-banner p { color: var(--muted); max-width: 600px; margin: 0 auto 26px; font-size: 0.96rem; line-height: 1.75; }
 
     footer {
-      border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+      border-top: 1px solid var(--border); padding: 36px 0 40px; text-align: center;
       color: var(--muted); font-size: 0.85rem;
     }
+    .footer-social {
+      display: flex; justify-content: center; margin-bottom: 16px;
+    }
+    .fb-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 18px; border-radius: 999px;
+      background: rgba(24, 119, 242, 0.12); border: 1px solid rgba(24, 119, 242, 0.42);
+      color: #93c5fd; font-size: 0.86rem; font-weight: 700;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .fb-pill:hover {
+      background: #1877f2; border-color: #1877f2; color: #ffffff; transform: translateY(-1px);
+    }
+    .fb-pill svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
     @media (max-width: 800px) {
-      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links a:not(.nav-cta):not(.nav-social) { display: none; }
     }
 
     /* Audio Showcase & Spectrum VFX */
@@ -955,6 +980,9 @@
           <option value="ms">Bahasa Melayu</option>
           <option value="ta">தமிழ்</option>
         </select>
+        <a class="nav-social" href="https://www.facebook.com/shishokiproduction" target="_blank" rel="noopener noreferrer" aria-label="Shishoki Production on Facebook" title="Shishoki Production on Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+        </a>
         <a class="nav-cta" href="#downloads" data-i18n="nav_download">Download Free</a>
       </div>
     </div>
@@ -1376,8 +1404,16 @@
   </div>
 
   <footer>
-    <div class="container" data-i18n="footer">
-      Shishoki Production · Shishoki YuE Studio v2.0.0 · Powered locally by audio.cpp (YuE2 &amp; SheetSage2)
+    <div class="container">
+      <div class="footer-social">
+        <a class="fb-pill" href="https://www.facebook.com/shishokiproduction" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+          <span data-i18n="fb_follow">Follow Shishoki Production on Facebook</span>
+        </a>
+      </div>
+      <div data-i18n="footer">
+        Shishoki Production · Shishoki YuE Studio v2.0.0 · Powered locally by audio.cpp (YuE2 &amp; SheetSage2)
+      </div>
     </div>
   </footer>
 
@@ -1488,6 +1524,7 @@
         don_title: "☕ Enjoying Shishoki YuE Studio?",
         don_desc: "Shishoki YuE Studio is 100% free and offline. If it helps your music production, you can support ongoing development with a voluntary donation via Lemon Squeezy.",
         don_btn: "☕ Make a Donation on Lemon Squeezy",
+        fb_follow: "Follow Shishoki Production on Facebook",
         footer: "Shishoki Production · Shishoki YuE Studio v2.0.0 · Powered locally by audio.cpp (YuE2 & SheetSage2)"
       },
       "zh-CN": {
@@ -1595,6 +1632,7 @@
         don_title: "☕ 喜欢 Shishoki YuE Studio 吗？",
         don_desc: "Shishoki YuE Studio 100% 免费且离线运行。如果它对您的音乐创作有所帮助，欢迎通过 Lemon Squeezy 随喜赞赏支持后续开发。",
         don_btn: "☕ 前往 Lemon Squeezy 赞赏支持",
+        fb_follow: "关注 Shishoki Production 官方 Facebook",
         footer: "Shishoki Production · Shishoki YuE Studio v2.0.0 · 由本地 audio.cpp (YuE2 & SheetSage2) 驱动"
       },
       "zh-TW": {
@@ -1702,6 +1740,7 @@
         don_title: "☕ 喜歡 Shishoki YuE Studio 嗎？",
         don_desc: "Shishoki YuE Studio 100% 免費且離線運行。如果它對您的音樂創作有所幫助，歡迎透過 Lemon Squeezy 隨喜贊助支持後續開發。",
         don_btn: "☕ 前往 Lemon Squeezy 贊助支持",
+        fb_follow: "追蹤 Shishoki Production 官方 Facebook",
         footer: "Shishoki Production · Shishoki YuE Studio v2.0.0 · 由本地 audio.cpp (YuE2 & SheetSage2) 驅動"
       },
       ms: {
@@ -1809,6 +1848,7 @@
         don_title: "☕ Suka dengan Shishoki YuE Studio?",
         don_desc: "Shishoki YuE Studio adalah 100% percuma dan luar talian. Jika ia membantu muzik anda, anda boleh menyokong pembangunan berterusan melalui sumbangan sukarela di Lemon Squeezy.",
         don_btn: "☕ Derma melalui Lemon Squeezy",
+        fb_follow: "Ikuti Shishoki Production di Facebook",
         footer: "Shishoki Production · Shishoki YuE Studio v2.0.0 · Dikuasakan secara tempatan oleh audio.cpp (YuE2 & SheetSage2)"
       },
       ta: {
@@ -1916,6 +1956,7 @@
         don_title: "☕ Shishoki YuE Studio பிடித்திருக்கிறதா?",
         don_desc: "Shishoki YuE Studio 100% இலவசம் மற்றும் ஆஃப்லைன். இது உங்கள் இசை உருவாக்கத்திற்கு உதவினால், Lemon Squeezy வழியாக விருப்ப நன்கொடை அளித்து ஆதரிக்கலாம்.",
         don_btn: "☕ Lemon Squeezy-இல் நன்கொடை அளிக்கவும்",
+        fb_follow: "Facebook-இல் Shishoki Production-ஐப் பின்தொடரவும்",
         footer: "Shishoki Production · Shishoki YuE Studio v2.0.0 · உள்ளூர் audio.cpp (YuE2 & SheetSage2) மூலம் இயங்குகிறது"
       }
     };
