@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shishoki YuE Studio v2.0 — Local AI Music &amp; Pro-DAW Workstation</title>
   <meta name="description" content="100% offline AI music workstation powered by audio.cpp (YuE2-3B & SheetSage2). Free direct downloads for macOS, Windows & Linux." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shishoki.github.io/shishoki-yue-studio/" />
+  <meta property="og:title" content="Shishoki YuE Studio v2.0 — Free Offline AI Music &amp; Pro-DAW Workstation" />
+  <meta property="og:description" content="Listen to lossless 48kHz AI demos across 8 languages, view prompts &amp; lyrics, and download free for macOS, Windows &amp; Linux." />
+  <meta property="og:image" content="https://shishoki.github.io/shishoki-yue-studio/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shishoki YuE Studio v2.0 — Free Offline AI Music &amp; Pro-DAW Studio" />
+  <meta name="twitter:description" content="Generate full songs &amp; genre-swap covers locally with zero cloud limits. Listen to 10 multi-language WAV demos." />
+  <meta name="twitter:image" content="https://shishoki.github.io/shishoki-yue-studio/assets/og-preview.jpg" />
   <link rel="icon" href="assets/logo.png" />
   <style>
     :root {
@@ -679,6 +690,7 @@
       align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
+      z-index: 20 !important;
     }
     .np-kicker {
       font-size: 0.74rem;
@@ -876,6 +888,111 @@
       white-space: nowrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    .track-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .track-share-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(38, 43, 69, 0.9);
+      background: rgba(17, 20, 35, 0.7);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .track-share-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(0, 255, 209, 0.12);
+      transform: scale(1.06);
+    }
+    .track-share-btn svg, .share-now-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .share-now-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .share-now-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 255, 209, 0.1);
+      color: var(--teal);
+      border: 1px solid rgba(0, 255, 209, 0.35);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .share-now-btn:hover {
+      background: var(--teal);
+      color: #07090f;
+      transform: translateY(-1px);
+    }
+    .share-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 236px;
+      background: #13172a;
+      border: 1px solid rgba(0, 255, 209, 0.38);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 25;
+    }
+    .share-popover.open { display: flex; }
+    .share-pop-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      padding: 2px 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid rgba(38, 43, 69, 0.8);
+      margin-bottom: 2px;
+    }
+    .share-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .share-opt:hover {
+      background: rgba(0, 255, 209, 0.12);
+      color: var(--teal);
+    }
     .eq-bars {
       display: none;
       align-items: flex-end;
@@ -1049,6 +1166,20 @@
               <span class="np-badge" id="npGenre">—</span>
               <span class="np-badge" id="npVocal">—</span>
               <span class="np-badge wav" id="npSize">WAV</span>
+            </div>
+          </div>
+          <div class="share-now-wrap" id="shareNowWrap">
+            <button type="button" class="share-now-btn" id="btnShareNow" title="Share this track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <span data-i18n="smp_share">Share Track</span>
+            </button>
+            <div class="share-popover" id="sharePopover" role="menu">
+              <div class="share-pop-title" id="sharePopTitle">Share Track</div>
+              <button type="button" class="share-opt" id="shareCopyLink">🔗 <span data-i18n="smp_copy_link">Copy Song Link</span></button>
+              <a class="share-opt" id="shareWA" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+              <a class="share-opt" id="shareFB" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+              <a class="share-opt" id="shareTG" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+              <a class="share-opt" id="shareX" target="_blank" rel="noopener noreferrer">𝕏 Post on X</a>
             </div>
           </div>
         </div>
@@ -1515,6 +1646,9 @@
         smp_lyrics_lbl: "Lyrics & Structure Tags",
         smp_copy: "Copy Prompt",
         smp_copied: "Copied!",
+        smp_share: "Share Track",
+        smp_copy_link: "Copy Song Link",
+        smp_copied_link: "Song Link Copied!",
         man_title: "Illustrated Producer Manual 2.0 (PDF)",
         man_sub: "Choose your preferred language below to download the complete 20-page illustrated manual individually.",
         vid_title: "Video Walkthrough & Tutorial",
@@ -1623,6 +1757,9 @@
         smp_lyrics_lbl: "歌词与段落标签 (Lyrics & Structure)",
         smp_copy: "复制提示词",
         smp_copied: "已复制!",
+        smp_share: "分享此曲",
+        smp_copy_link: "复制歌曲直达链接",
+        smp_copied_link: "链接已复制!",
         man_title: "图文制作人手册 2.0 (PDF)",
         man_sub: "请直接点击您需要的语言版本，单独下载完整 20 页图文 PDF 手册。",
         vid_title: "视频演示与教程",
@@ -1731,6 +1868,9 @@
         smp_lyrics_lbl: "歌詞與段落標籤 (Lyrics & Structure)",
         smp_copy: "複製提示詞",
         smp_copied: "已複製!",
+        smp_share: "分享此曲",
+        smp_copy_link: "複製歌曲直達連結",
+        smp_copied_link: "連結已複製!",
         man_title: "圖文製作人手冊 2.0 (PDF)",
         man_sub: "請直接點擊您需要的語言版本，單獨下載完整 20 頁圖文 PDF 手冊。",
         vid_title: "影片示範與教學",
@@ -1839,6 +1979,9 @@
         smp_lyrics_lbl: "Lirik & Tag Struktur",
         smp_copy: "Salin Prompt",
         smp_copied: "Disalin!",
+        smp_share: "Kongsi Lagu",
+        smp_copy_link: "Salin Pautan Lagu",
+        smp_copied_link: "Pautan Disalin!",
         man_title: "Manual Penerbit Berilustrasi 2.0 (PDF)",
         man_sub: "Pilih bahasa pilihan anda di bawah untuk memuat turun manual berilustrasi 20 halaman secara individu.",
         vid_title: "Video Panduan & Tutorial",
@@ -1947,6 +2090,9 @@
         smp_lyrics_lbl: "பாடல் வரிகள் & அமைப்பு",
         smp_copy: "Prompt நகலெடு",
         smp_copied: "நகலெடுக்கப்பட்டது!",
+        smp_share: "பாடலைப் பகிர்",
+        smp_copy_link: "பாடல் இணைப்பை நகலெடு",
+        smp_copied_link: "இணைப்பு நகலெடுக்கப்பட்டது!",
         man_title: "சித்திரத் தயாரிப்பாளர் கையேடு 2.0 (PDF)",
         man_sub: "முழுமையான 20-பக்க கையேட்டைத் தனித்தனியாகப் பதிவிறக்க உங்கள் விருப்ப மொழியைத் தேர்ந்தெடுக்கவும்.",
         vid_title: "வீடியோ வழிகாட்டி & பயிற்சி",
@@ -2041,6 +2187,17 @@
       const refNote = document.getElementById("refNote");
       const refLyrics = document.getElementById("refLyrics");
       const btnCopyPrompt = document.getElementById("btnCopyPrompt");
+      const btnShareNow = document.getElementById("btnShareNow");
+      const shareNowWrap = document.getElementById("shareNowWrap");
+      const sharePopover = document.getElementById("sharePopover");
+      const sharePopTitle = document.getElementById("sharePopTitle");
+      const shareCopyLink = document.getElementById("shareCopyLink");
+      const shareWA = document.getElementById("shareWA");
+      const shareFB = document.getElementById("shareFB");
+      const shareTG = document.getElementById("shareTG");
+      const shareX = document.getElementById("shareX");
+      const CANONICAL_URL = "https://shishoki.github.io/shishoki-yue-studio/";
+      let shareTargetUrl = CANONICAL_URL;
 
       if (!audio || !canvas) return;
       const ctx = canvas.getContext("2d");
@@ -2264,16 +2421,79 @@
         });
       });
 
+      function buildShareData(t) {
+        const base = window.location.protocol.startsWith("http")
+          ? window.location.origin + window.location.pathname
+          : CANONICAL_URL;
+        const url = base + "?track=" + encodeURIComponent(t.id) + "#samples";
+        const text = 'Listen to "' + t.title + '" (' + t.language + " · " + t.genre + ") — generated 100% locally & free with Shishoki YuE Studio!";
+        return { url, text, title: t.title + " — Shishoki YuE Studio" };
+      }
+
+      function populateShareMenu(t) {
+        const data = buildShareData(t);
+        shareTargetUrl = data.url;
+        sharePopTitle.textContent = String(t.id).padStart(2, "0") + " · " + t.title;
+        shareWA.href = "https://wa.me/?text=" + encodeURIComponent(data.text + " " + data.url);
+        shareFB.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(data.url) + "&quote=" + encodeURIComponent(data.text);
+        shareTG.href = "https://t.me/share/url?url=" + encodeURIComponent(data.url) + "&text=" + encodeURIComponent(data.text);
+        shareX.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(data.text) + "&url=" + encodeURIComponent(data.url);
+        return data;
+      }
+
+      function openShareForTrack(t, toggleIfSame) {
+        const data = populateShareData(t);
+        const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        if (isCoarse && navigator.share) {
+          navigator.share({ title: data.title, text: data.text, url: data.url }).catch(() => {});
+          return;
+        }
+        if (toggleIfSame && sharePopover.classList.contains("open")) {
+          sharePopover.classList.remove("open");
+        } else {
+          sharePopover.classList.add("open");
+        }
+      }
+
+      btnShareNow.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!tracks.length) return;
+        openShareForTrack(tracks[currentIdx], true);
+      });
+
+      shareCopyLink.addEventListener("click", () => {
+        navigator.clipboard.writeText(shareTargetUrl).then(() => {
+          const lang = select.value || "en";
+          const dict = I18N[lang] || I18N.en;
+          const span = shareCopyLink.querySelector("span");
+          if (span) span.textContent = dict.smp_copied_link || "Song Link Copied!";
+          setTimeout(() => {
+            if (span) span.textContent = (I18N[select.value] || I18N.en).smp_copy_link || "Copy Song Link";
+            sharePopover.classList.remove("open");
+          }, 1100);
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (sharePopover && shareNowWrap && !shareNowWrap.contains(e.target)) {
+          sharePopover.classList.remove("open");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sharePopover) sharePopover.classList.remove("open");
+      });
+
       fetch("samples/tracks.json")
         .then((r) => r.json())
         .then((data) => {
           tracks = data || [];
           playlistEl.innerHTML = "";
           tracks.forEach((t, idx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "track-item";
-            btn.innerHTML =
+            const row = document.createElement("div");
+            row.className = "track-item";
+            row.setAttribute("role", "button");
+            row.setAttribute("tabindex", "0");
+            row.innerHTML =
               '<div class="track-left">' +
                 '<span class="track-num">' + String(t.id).padStart(2, "0") + "</span>" +
                 '<span class="eq-bars"><span></span><span></span><span></span></span>' +
@@ -2282,14 +2502,45 @@
                   '<div class="track-sub">' + escapeHtml(t.language + " · " + t.genre + " · " + t.vocal) + "</div>" +
                 "</div>" +
               "</div>" +
-              '<span class="track-size">' + escapeHtml(t.size) + "</span>";
-            btn.addEventListener("click", () => {
+              '<div class="track-right">' +
+                '<span class="track-size">' + escapeHtml(t.size) + "</span>" +
+                '<button type="button" class="track-share-btn" aria-label="Share ' + escapeHtml(t.title) + '" title="Share this song">' +
+                  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>' +
+                "</button>" +
+              "</div>";
+            row.addEventListener("click", () => {
               if (idx === currentIdx) togglePlay();
               else selectTrack(idx, true);
             });
-            playlistEl.appendChild(btn);
+            row.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                row.click();
+              }
+            });
+            const rowShare = row.querySelector(".track-share-btn");
+            if (rowShare) {
+              rowShare.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openShareForTrack(t, false);
+              });
+            }
+            playlistEl.appendChild(row);
           });
-          if (tracks.length) selectTrack(0, false);
+
+          if (tracks.length) {
+            const reqTrack = new URLSearchParams(window.location.search).get("track");
+            let startIdx = 0;
+            if (reqTrack) {
+              const found = tracks.findIndex((t) => String(t.id) === String(reqTrack));
+              if (found >= 0) {
+                startIdx = found;
+                const samplesEl = document.getElementById("samples");
+                if (samplesEl) setTimeout(() => samplesEl.scrollIntoView({ behavior: "smooth", block: "start" }), 220);
+              }
+            }
+            selectTrack(startIdx, false);
+          }
         })
         .catch(() => {
           npTitle.textContent = "Unable to load samples/tracks.json";
