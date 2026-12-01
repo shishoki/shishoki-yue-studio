@@ -689,8 +689,12 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       z-index: 20 !important;
+    }
+    .now-playing-head > div:first-child {
+      flex: 1;
+      min-width: 0;
     }
     .np-kicker {
       font-size: 0.74rem;
